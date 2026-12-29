@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { Task, Filter } from "../types/task";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import Header from "./Header";
@@ -47,15 +47,22 @@ export default function TaskBoard() {
     );
   }
 
+  // Filter tasks based on the selected tab
   const filteredTasks = tasks.filter((task) => {
     if (filter === "Active") return !task.completed;
     if (filter === "Done") return task.completed;
     return true;
   });
 
+  // Calculate the number of unfinished tasks
   const openCount = tasks.filter(
     (task) => !task.completed
   ).length;
+
+  // Update the browser tab title dynamically
+  useEffect(() => {
+    document.title = `TaskFlow (${openCount} open)`;
+  }, [openCount]);
 
   const filters: Filter[] = ["All", "Active", "Done"];
 

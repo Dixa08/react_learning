@@ -3,6 +3,18 @@
 A responsive task management application built using
 React 18, TypeScript and Vite.
 
+## Screenshots
+
+### TaskFlow Dashboard
+
+![TaskFlow Dashboard](screenshots/taskflow-dashboard.png)
+
+### Completed Tasks Filter
+
+![Completed Tasks](screenshots/taskflow-completed.png)
+
+
+
 ## Features
 
 - Add, complete and delete tasks
